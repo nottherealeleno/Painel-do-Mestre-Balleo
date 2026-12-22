@@ -1711,6 +1711,7 @@ function edSalvar() {
 
 ;
 /* ===== Estado, navegação e ações ===== */
+const TITULO = document.title; // título da página, já com a versão
 const S = {
   aba: 'personagens', personagens: [], criaturas: [], encontros: [], notas: [], imagens: {},
   atual: null, salvoId: null, atualSujo: false, desfazer: [], sel: null, lembretes: null, rolagem: null,
@@ -1734,7 +1735,7 @@ function render() {
   const rolCol = $('.col-lista .lista')?.scrollTop;
   const corpo = S.aba === 'personagens' ? telaPersonagens() : S.aba === 'combate' ? telaCombate() : telaBestiario();
   $('#app').innerHTML = topo() + `<main>${corpo}</main>`;
-  document.title = (S.aba === 'combate' && S.atual.rodada ? `R${S.atual.rodada} · ` : '') + 'Painel do Mestre · Ordem Paranormal';
+  document.title = (S.aba === 'combate' && S.atual.rodada ? `R${S.atual.rodada} · ` : '') + TITULO;
   if (fid) { const el = $(`#app [data-c="${fid}"]`); if (el) { el.focus(); if (sel) try { el.setSelectionRange(...sel); } catch { } } }
   if (rolCol != null && $('.col-lista .lista')) $('.col-lista .lista').scrollTop = rolCol;
   desenhaRolagem();
