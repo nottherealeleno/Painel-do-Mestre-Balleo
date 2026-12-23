@@ -1,4 +1,4 @@
-# Painel do Mestre Balleo (v0.21)
+# Painel do Mestre Balleo (v0.22)
 
 Painel para o mestre: personagens, combate e bestiário de Ordem Paranormal RPG.
 
